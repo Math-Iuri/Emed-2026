@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.emed.controller.AgendamentoTabelaController"
+            prefWidth="1200" prefHeight="720">
+    <children>
+        <VBox AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0" spacing="8">
+            <padding>
+                <Insets top="8" right="8" bottom="8" left="8"/>
+            </padding>
+
+            <!-- Placeholder para alinhamento com topo (sem DatePicker interno) -->
+            <HBox spacing="8">
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <TabPane fx:id="tabPane" prefHeight="640">
+                <tabs>
+                    <Tab text="Manhã" fx:id="tabManha">
+                        <content>
+                            <TableView fx:id="tabelaManha" prefHeight="600" />
+                        </content>
+                    </Tab>
+                    <Tab text="Tarde" fx:id="tabTarde">
+                        <content>
+                            <TableView fx:id="tabelaTarde" prefHeight="600" />
+                        </content>
+                    </Tab>
+                    <Tab text="Noite" fx:id="tabNoite">
+                        <content>
+                            <TableView fx:id="tabelaNoite" prefHeight="600" />
+                        </content>
+                    </Tab>
+                </tabs>
+            </TabPane>
+        </VBox>
+    </children>
+</AnchorPane>

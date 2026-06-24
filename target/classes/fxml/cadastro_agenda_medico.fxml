@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="750.0" prefWidth="900" style="-fx-background-color:#f8fbff;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.emed.controller.AgendaMedicoController">
+    <top>
+        <HBox spacing="10">
+            <padding>
+                <Insets bottom="12" left="12" right="12" top="12" />
+            </padding>
+            <children>
+                <Label style="-fx-font-size:18px; -fx-text-fill:#0b63a8; -fx-font-weight:bold;" text="Agenda do Médico" />
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox prefHeight="665.0" prefWidth="900.0" spacing="10">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <!-- Linha de seleção do médico -->
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="15" />
+                    <ColumnConstraints percentWidth="45" />
+                    <ColumnConstraints percentWidth="15" />
+                    <ColumnConstraints percentWidth="25" />
+                </columnConstraints>
+
+                <children>
+                    <Label text="Médico:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <children>
+                            <TextField fx:id="campoBuscaMedico" editable="false" promptText="Nome do médico" HBox.hgrow="ALWAYS" />
+                            <Button fx:id="btnSelecionarMedico" text="Selecionar" />
+                            <Button fx:id="btnLimparMedico" text="Limpar" />
+                        </children>
+                    </HBox>
+
+                    <Label text=" " GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <Label text=" " GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                </children>
+            <rowConstraints>
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <!-- Agenda Padrão (sempre 7 linhas, sem scroll) -->
+            <VBox spacing="6">
+                <Label text="Agenda Padrão (7 dias) — edite horários; não é possível excluir linhas padrão." />
+                <TableView fx:id="tabelaPadrao" prefHeight="201.0" prefWidth="880.0">
+                    <columns>
+                        <TableColumn fx:id="colPadraoDia" prefWidth="140" text="Dia" />
+                        <TableColumn fx:id="colPadraoInicio" prefWidth="100" text="Início" />
+                        <TableColumn fx:id="colPadraoFim" prefWidth="100" text="Fim" />
+                        <TableColumn fx:id="colPadraoIntervalo" prefWidth="180" text="Intervalo" />
+                        <TableColumn fx:id="colPadraoAtivo" prefWidth="80" text="Ativo" />
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Exceções (datas específicas) -->
+            <VBox prefHeight="246.0" prefWidth="880.0" spacing="6">
+                <Label text="Exceções (datas específicas) — sobrescrevem a agenda padrão; podem ser excluídas." />
+                <TableView fx:id="tabelaExcecoes" prefHeight="221.0" prefWidth="880.0">
+                    <columns>
+                        <TableColumn fx:id="colExcData" prefWidth="120" text="Data" />
+                        <TableColumn fx:id="colExcInicio" prefWidth="100" text="Início" />
+                        <TableColumn fx:id="colExcFim" prefWidth="100" text="Fim" />
+                        <TableColumn fx:id="colExcIntervalo" prefWidth="180" text="Intervalo" />
+                        <TableColumn fx:id="colExcAtivo" prefWidth="80" text="Ativo" />
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Formulário de edição / criação -->
+            <GridPane hgap="8" prefHeight="79.0" prefWidth="880.0" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="20" />
+                    <ColumnConstraints percentWidth="30" />
+                    <ColumnConstraints percentWidth="20" />
+                    <ColumnConstraints percentWidth="30" />
+                </columnConstraints>
+
+                <children>
+                    <Label text="Início:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="campoInicio" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Fim:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <TextField fx:id="campoFim" promptText="HH:mm" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <Label text="Intervalo início:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="campoIntervaloInicio" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Intervalo fim:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                    <TextField fx:id="campoIntervaloFim" promptText="HH:mm" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                    <Label text="Data exceção (opcional):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <DatePicker fx:id="campoDataExcecao" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Ativo:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                    <CheckBox fx:id="campoAtivo" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                </children>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+                  <Label fx:id="labelMensagem" prefHeight="17.0" prefWidth="645.0" textFill="red" />
+
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <children>
+                    <Button fx:id="btnSalvar" onAction="#acaoSalvar" style="-fx-background-color:#0b63a8; -fx-text-fill:white;" text="Salvar" />
+                    <Button fx:id="btnNovo" onAction="#acaoNovo" text="Limpar" />
+                    <Button fx:id="btnCriarPadrao" onAction="#acaoCriarPadrao" text="Criar agenda padrão" />
+                    <Button fx:id="btnExcluir" onAction="#acaoExcluir" style="-fx-background-color:#d9534f; -fx-text-fill:white;" text="Excluir" />
+                </children>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

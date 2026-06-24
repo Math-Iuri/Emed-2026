@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="700" prefWidth="1200" style="-fx-background-color:#f5f9ff;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21.0.1" fx:controller="com.emed.controller.CadastroMedicoController">
+    <top>
+        <HBox spacing="10">
+            <children>
+                <Label style="-fx-font-size:20px; -fx-text-fill:#0b63a8; -fx-font-weight:bold;" text="Médicos" />
+            </children>
+            <padding>
+                <Insets bottom="12" left="12" right="12" top="12" />
+            </padding>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+            <items>
+                <VBox spacing="8">
+                    <children>
+                        <TableView fx:id="tabelaMedicos" prefHeight="317.0" prefWidth="1178.0">
+                            <columns>
+                                <TableColumn fx:id="colMedId" prefWidth="80" text="ID" />
+                                <TableColumn fx:id="colMedNome" prefWidth="320" text="Nome" />
+                                <TableColumn fx:id="colMedCrm" prefWidth="160" text="CRM" />
+                                <TableColumn fx:id="colMedEmail" prefWidth="300" text="E-mail" />
+                                <TableColumn fx:id="colMedAtivo" prefWidth="80" text="Ativo" />
+                                <TableColumn fx:id="colMedEspecialidade" prefWidth="200" text="Especialidade" />
+                            </columns>
+                        </TableView>
+                    </children>
+                    <padding>
+                        <Insets bottom="8" left="10" right="10" top="8" />
+                    </padding>
+                </VBox>
+
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox prefHeight="274.0" prefWidth="1198.0" spacing="8">
+                            <children>
+                                <GridPane hgap="8" vgap="8">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="25" />
+                                        <ColumnConstraints percentWidth="25" />
+                                        <ColumnConstraints percentWidth="25" />
+                                        <ColumnConstraints percentWidth="25" />
+                                    </columnConstraints>
+
+                                    <children>
+                                        <Label text="Nome:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <TextField fx:id="campoNome" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="0" />
+
+                                        <Label text="CRM:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <TextField fx:id="campoCrm" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                        <Label text="Especialidade:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                        <TextField fx:id="campoEspecialidade" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                                        <Label text="E-mail:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <TextField fx:id="campoEmail" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                        <Label text="CPF/CNPJ:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                        <TextField fx:id="campoCpf" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                                        <Label text="Telefone:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                        <TextField fx:id="campoTelefone" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                        <Label text="Endereço:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                                        <TextField fx:id="campoEndereco" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+                                        <Label text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                        <CheckBox fx:id="checkAtivo" text="Ativo" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    </children>
+                                    <padding>
+                                        <Insets bottom="10" left="10" right="10" top="10" />
+                                    </padding>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                                </GridPane>
+
+                                <Label style="-fx-text-fill:#0b63a8;" text="Serviços" />
+                                <FlowPane fx:id="flowServicos" hgap="8" prefWrapLength="1000" style="-fx-background-color:white; -fx-padding:8; -fx-border-color:#e0e6ef;" vgap="8" />
+
+                                      <Label fx:id="labelMensagem" prefHeight="17.0" prefWidth="352.0" textFill="red" />
+
+                                <HBox alignment="CENTER_RIGHT" prefHeight="19.0" prefWidth="1178.0" spacing="10">
+                                    <children>
+                                        <Button onAction="#acaoSalvar" style="-fx-background-color:#0b63a8; -fx-text-fill:white;" text="Salvar/Atualizar" />
+                                        <Button onAction="#acaoLimpar" text="Limpar" />
+                                        <Button onAction="#acaoBuscar" text="Buscar por CRM/E-mail" />
+                                        <Button onAction="#acaoToggleAtivo" text="Ativar/Inativar" />
+                                      <Button onAction="#acaoExcluir" style="-fx-background-color:#d9534f; -fx-text-fill:white;" text="Excluir" />
+                                    </children>
+                                    <padding>
+                                        <Insets bottom="8" left="10" right="10" top="8" />
+                                    </padding>
+                                </HBox>
+                            </children>
+                            <padding>
+                                <Insets bottom="10" left="10" right="10" top="8" />
+                            </padding>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

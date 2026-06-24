@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.emed.controller.NovoAgendamentoController"
+      spacing="10" prefWidth="520">
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12"/>
+    </padding>
+    <children>
+        <Label text="Novo Agendamento" style="-fx-font-size:16px; -fx-font-weight:bold;"/>
+        <GridPane hgap="8" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="30"/>
+                <ColumnConstraints percentWidth="70"/>
+            </columnConstraints>
+
+            <children>
+                <Label text="Médico:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <HBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                    <children>
+                        <TextField fx:id="campoBuscaMedico" promptText="Nome do médico" HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnSelecionarMedico" text="Selecionar" onAction="#abrirDialogoMedico"/>
+                    </children>
+                </HBox>
+
+                <Label text="Serviço:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <HBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <children>
+                        <TextField fx:id="campoBuscaServico" promptText="Nome do serviço" HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnSelecionarServico" text="Selecionar" onAction="#abrirDialogoServico"/>
+                    </children>
+                </HBox>
+
+                <Label text="Paciente:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <HBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                    <children>
+                        <TextField fx:id="campoBuscaPaciente" promptText="Nome ou CPF" HBox.hgrow="ALWAYS" editable="true"/>
+                        <Button fx:id="btnSelecionarPaciente" text="Selecionar" onAction="#abrirDialogoPaciente"/>
+                    </children>
+                </HBox>
+
+                <Label text="Data:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="campoData" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Horário:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <ListView fx:id="listHorarios" prefHeight="120" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Observações:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="campoObservacoes" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Sincronizar com Google:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <CheckBox fx:id="checkSincronizar" GridPane.rowIndex="6" GridPane.columnIndex="1" text="Sincronizar (padrão)"/>
+            </children>
+        </GridPane>
+
+        <HBox spacing="8" alignment="CENTER_RIGHT">
+            <children>
+                <Button fx:id="btnCancelar" text="Cancelar" onAction="#acaoCancelar"/>
+                <Button fx:id="btnAgendar" text="Agendar" onAction="#acaoAgendar" style="-fx-background-color:#0b8a3e; -fx-text-fill:white;"/>
+            </children>
+        </HBox>
+
+        <Label fx:id="labelMensagem" textFill="red"/>
+    </children>
+</VBox>

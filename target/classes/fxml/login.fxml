@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.emed.controller.LoginController"
+            prefWidth="420" prefHeight="260" style="-fx-background-color:#f5f9ff;">
+    <children>
+        <VBox spacing="10" layoutX="20" layoutY="20" prefWidth="380" prefHeight="220">
+            <children>
+                <Label text="Entrar no sistema" style="-fx-font-size:18px; -fx-text-fill:#0b63a8; -fx-font-weight:bold;"/>
+                <TextField fx:id="campoEmail" promptText="E-mail"/>
+                <PasswordField fx:id="campoSenha" promptText="Senha"/>
+                <HBox spacing="10">
+                    <children>
+                        <Button text="Entrar" onAction="#acaoEntrar" style="-fx-background-color:#0b63a8; -fx-text-fill:white;"/>
+                        <Button text="Cancelar" onAction="#acaoCancelar"/>
+                    </children>
+                </HBox>
+                <Label fx:id="labelMensagem" textFill="red"/>
+            </children>
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>

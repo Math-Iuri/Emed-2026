@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" prefHeight="700" prefWidth="1300" style="-fx-background-color:#ffffff;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21.0.1" fx:controller="com.emed.controller.PrincipalController">
+    <left>
+        <VBox fx:id="menuBox" prefWidth="220" spacing="8" style="-fx-background-color:#0b63a8;">
+            <padding>
+                <Insets bottom="12" left="12" right="12" top="12" />
+            </padding>
+            <children>
+                <Label style="-fx-text-fill:white; -fx-font-size:20px; -fx-font-weight:bold;" text="Emed" />
+                <Separator />
+                <Button fx:id="btnAgendamentos" maxWidth="Infinity" onAction="#abrirAgendamentos" text="Agendamentos" />
+                <Button fx:id="btnPacientes" maxWidth="Infinity" onAction="#abrirPacientes" text="Pacientes" />
+                <Button fx:id="btnMedicos" maxWidth="Infinity" onAction="#abrirMedicos" text="Médicos" />
+                <Button fx:id="btnAgendaMedico" maxWidth="Infinity" onAction="#abrirAgendaMedico" text="Agenda Médico" />
+                <Button fx:id="btnServicos" maxWidth="Infinity" onAction="#abrirServicos" text="Serviços" />
+                <Button fx:id="btnUsuarios" maxWidth="Infinity" onAction="#abrirUsuarios" text="Usuários" />
+                <Region VBox.vgrow="ALWAYS" />
+                  <Button fx:id="btnLogout" onAction="#acaoLogout" style="-fx-background-color:#d9534f; -fx-text-fill:white;" text="Logout" />
+                <Separator />
+                <HBox spacing="8">
+                    <children>
+                        <Label fx:id="labelUsuario" style="-fx-text-fill:white;" text="Usuário: -" />
+                        <Region HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="centerPane">
+            <children>
+                <Label style="-fx-font-size:16px; -fx-text-fill:#333;" text="Bem-vindo ao Emed. Use o menu à esquerda para navegar." />
+            </children>
+        </StackPane>
+    </center>
+</BorderPane>

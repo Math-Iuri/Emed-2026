@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="650" prefWidth="1000" style="-fx-background-color:#f8fbff;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.emed.controller.PacienteController">
+    <top>
+        <HBox spacing="10">
+            <children>
+                <Label style="-fx-font-size:18px; -fx-text-fill:#0b63a8; -fx-font-weight:bold;" text="Pacientes" />
+            </children>
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets bottom="12" left="12" right="12" top="12" />
+            </padding>
+
+            <!-- Busca acima da tabela -->
+            <HBox spacing="8">
+                <children>
+                    <TextField fx:id="campoBuscaTabela" promptText="Buscar por nome ou CPF" HBox.hgrow="ALWAYS" />
+                    <Button onAction="#acaoBuscarTabela" text="Buscar" />
+                    <Button onAction="#acaoLimparBusca" text="Limpar" />
+                </children>
+            </HBox>
+
+            <TableView fx:id="tabelaPacientes" prefHeight="368.0" prefWidth="976.0">
+                <columns>
+                    <TableColumn fx:id="colId" prefWidth="80" text="ID" />
+                    <TableColumn fx:id="colNome" prefWidth="220" text="Nome" />
+                    <TableColumn fx:id="colCpf" prefWidth="140" text="CPF/CNPJ" />
+                    <TableColumn fx:id="colTelefone" prefWidth="140" text="Telefone" />
+                    <TableColumn fx:id="colEmail" prefWidth="200" text="E-mail" />
+                    <TableColumn fx:id="colResponsavel" prefWidth="200" text="Responsável" />
+                </columns>
+            </TableView>
+
+            <GridPane hgap="10" prefHeight="112.0" prefWidth="976.0" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="18" />
+                    <ColumnConstraints percentWidth="32" />
+                    <ColumnConstraints percentWidth="18" />
+                    <ColumnConstraints percentWidth="32" />
+                </columnConstraints>
+
+                <children>
+                    <Label text="Nome:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="campoNome" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="E-mail:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <TextField fx:id="campoEmail" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <Label text="CPF/CNPJ:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="campoCpf" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Telefone:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                    <TextField fx:id="campoTelefone" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                    <Label text="Endereço:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="campoEndereco" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+
+                    <Label text="Data Nasc.:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <DatePicker fx:id="campoDataNasc" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <!-- Responsável: campo ID (somente leitura) + busca organizada em uma linha -->
+                    <Label text="ID do Responsável:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <TextField fx:id="campoResponsavelId" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                    <Label text="Responsável (buscar):" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                    <HBox spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="4">
+                        <children>
+                            <TextField fx:id="campoBuscaResponsavel" promptText="Nome ou CPF" HBox.hgrow="ALWAYS" />
+                            <Button onAction="#acaoBuscarResponsavel" text="Buscar" />
+                            <Button onAction="#acaoLimparResponsavel" text="Limpar" />
+                        </children>
+                    </HBox>
+                </children>
+                <padding>
+                    <Insets bottom="6" left="6" right="6" top="6" />
+                </padding>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+                  <Label fx:id="labelMensagem" prefHeight="17.0" prefWidth="982.0" textFill="red" />
+
+            <HBox alignment="CENTER_RIGHT" prefHeight="53.0" prefWidth="976.0" spacing="10">
+                <children>
+                    <Button onAction="#acaoSalvar" style="-fx-background-color:#0b63a8; -fx-text-fill:white;" text="Salvar" />
+                    <Button onAction="#acaoNovo" text="Limpar" />
+                    <Button onAction="#acaoExcluir" style="-fx-background-color:#d9534f; -fx-text-fill:white;" text="Excluir" />
+                </children>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

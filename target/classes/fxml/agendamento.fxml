@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane prefHeight="760" prefWidth="1200" style="-fx-background-color:#f8fbff;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.emed.controller.AgendamentoController">
+
+    <top>
+        <VBox>
+            <HBox spacing="12">
+                <padding>
+                    <Insets bottom="6" left="12" right="12" top="12" />
+                </padding>
+
+                <children>
+                    <Label style="-fx-font-size:20px; -fx-text-fill:#0b63a8; -fx-font-weight:bold;" text="Agendamentos" />
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <HBox spacing="6" alignment="CENTER_LEFT">
+                        <children>
+                            <Circle fx:id="circleSyncStatus" radius="8" style="-fx-fill:gray;"/>
+                            <Button fx:id="btnSincronizar" onAction="#acaoSincronizar" text="🗘"/>
+                        </children>
+                    </HBox>
+
+                    <Button fx:id="btnNovoAgendamento" style="-fx-background-color:#0b8a3e; -fx-text-fill:white;" text="Novo Agendamento" />
+
+                    <Label text="Filtrar por:" />
+                    <DatePicker fx:id="filtroData" />
+
+                    <!-- Filtro de médico: campo + botão que abre SelectionDialogUtil -->
+                    <HBox spacing="6">
+                        <children>
+                            <TextField fx:id="filtroMedicoField" prefWidth="220" promptText="Pesquisar médico"/>
+                            <Button fx:id="filtroMedicoBtn" text="..." />
+                        </children>
+                    </HBox>
+
+                    <CheckBox fx:id="filtroMostrarCancelados" onAction="#acaoToggleMostrarCancelados" prefHeight="27.0" prefWidth="88.0" text="Cancelados" />
+
+                    <Button onAction="#acaoAplicarFiltro" text="Aplicar" />
+                    <Button onAction="#acaoLimparFiltro" text="Limpar Filtro" />
+                </children>
+            </HBox>
+
+            <HBox>
+                <padding>
+                    <Insets bottom="8" left="12" right="12" top="4" />
+                </padding>
+                <children>
+                    <Label fx:id="labelMensagem" textFill="red" />
+                </children>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="8" left="12" right="12" top="8" />
+            </padding>
+
+            <ScrollPane fx:id="gradeScroll" fitToHeight="true" fitToWidth="true" prefHeight="520">
+                <content>
+                    <GridPane fx:id="gradeGrid" hgap="6" style="-fx-padding:8 0 8 0;" vgap="6"/>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="6">
+            <padding>
+                <Insets bottom="8" left="12" right="12" top="8" />
+            </padding>
+
+            <Label style="-fx-font-weight:bold; -fx-font-size:14px;" text="Detalhes do Agendamento" />
+
+            <GridPane hgap="8" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="20" />
+                    <ColumnConstraints percentWidth="30" />
+                    <ColumnConstraints percentWidth="20" />
+                    <ColumnConstraints percentWidth="30" />
+                </columnConstraints>
+
+                <children>
+                    <Label style="-fx-font-weight: bold;" text="ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label fx:id="labelIdAgendamento" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label style="-fx-font-weight: bold;" text="Status:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <Label fx:id="labelStatus" style="-fx-padding:4 6; -fx-background-radius:4;" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <Label style="-fx-font-weight: bold;" text="Data e Hora:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label fx:id="labelDataHora" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label style="-fx-font-weight: bold;" text="Paciente:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <Label fx:id="labelPacienteNome" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label style="-fx-font-weight: bold;" text="Médico:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                    <Label fx:id="labelMedicoNome" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                    <Label style="-fx-font-weight: bold;" text="Serviço:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <Label fx:id="labelServicoNome" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <Label style="-fx-font-weight: bold;" text="Observações:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <Label fx:id="labelObservacoes" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4" />
+
+                    <Label style="-fx-font-weight: bold;" text="Cadastrado por:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                    <Label fx:id="labelUsuarioCadastrou" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                    <Button fx:id="btnMarcarConcluido" onAction="#acaoMarcarConcluido" style="-fx-background-color:#2e8b57; -fx-text-fill:white; -fx-font-weight:bold;" text="Concluir" GridPane.columnIndex="2" GridPane.rowIndex="6" />
+                    <Button fx:id="btnMarcarCancelado" onAction="#acaoMarcarCancelado" style="-fx-background-color:#c94a4a; -fx-text-fill:white; -fx-font-weight:bold;" text="Cancelar" GridPane.columnIndex="3" GridPane.rowIndex="6" />
+                </children>
+            </GridPane>
+        </VBox>
+    </bottom>
+</BorderPane>

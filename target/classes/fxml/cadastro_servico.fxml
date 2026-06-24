@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="750.0" prefWidth="820" style="-fx-background-color:#f5f9ff;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21.0.1" fx:controller="com.emed.controller.CadastroServicoController">
+    <top>
+        <HBox spacing="10">
+            <children>
+                <Label style="-fx-font-size:18px; -fx-text-fill:#0b63a8; -fx-font-weight:bold;" text="Serviços" />
+            </children>
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="8">
+            <children>
+                <TableView fx:id="tabelaServicos" prefHeight="535.0" prefWidth="800.0">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="60" text="ID" />
+                        <TableColumn fx:id="colNome" prefWidth="320" text="Nome" />
+                        <TableColumn fx:id="colPreco" prefWidth="120" text="Preço" />
+                        <TableColumn fx:id="colDuracao" prefWidth="120" text="Duração (min)" />
+                    </columns>
+                </TableView>
+
+                <GridPane hgap="8" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="20" />
+                        <ColumnConstraints percentWidth="80" />
+                    </columnConstraints>
+
+                    <children>
+                        <Label text="Nome:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="campoNome" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Descrição:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextArea fx:id="campoDescricao" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Preço:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="campoPreco" promptText="ex: 120,00" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Duração (min):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="campoDuracao" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    </children>
+                    <padding>
+                        <Insets bottom="10" left="10" right="10" top="10" />
+                    </padding>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+
+                <Label fx:id="labelMensagem" prefHeight="17.0" prefWidth="628.0" textFill="red" />
+
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <children>
+                        <Button onAction="#acaoSalvar" style="-fx-background-color:#0b63a8; -fx-text-fill:white;" text="Salvar" />
+                        <Button onAction="#acaoNovo" text="Limpar" />
+                        <Button onAction="#acaoExcluir" style="-fx-background-color:#d9534f; -fx-text-fill:white;" text="Excluir" />
+                    </children>
+                    <padding>
+                        <Insets bottom="8" left="10" right="10" top="8" />
+                    </padding>
+                </HBox>
+            </children>
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="8" />
+            </padding>
+        </VBox>
+    </center>
+</BorderPane>
